@@ -39,9 +39,11 @@ input[type=text],input[type=password],input[type=number],select{width:100%;paddi
 .btn-cancel{width:100%;padding:10px;background:#6b7280;color:#fff;border:none;border-radius:8px;font-size:.9rem;font-weight:bold;cursor:pointer;margin-top:8px;display:none}
 .btn-scan{padding:0 14px;background:#059669;color:#fff;border:none;border-radius:8px;font-size:.9rem;font-weight:bold;cursor:pointer;white-space:nowrap}
 .btn-reset{width:100%;padding:8px;background:#e5e7eb;color:#374151;border:none;border-radius:6px;font-size:.85rem;font-weight:bold;cursor:pointer;margin-bottom:12px}
-.action-btns{display:flex;gap:6px;margin-top:8px}
-.btn-edit{background:#2563eb;padding:6px 11px;font-size:.8rem;border-radius:6px;color:#fff;border:none;cursor:pointer;font-weight:bold}
-.btn-danger{background:#ef4444;padding:6px 11px;font-size:.8rem;border-radius:6px;color:#fff;border:none;cursor:pointer;font-weight:bold}
+.action-btns{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.btn-view{background:#0f766e;padding:6px 9px;font-size:.78rem;border-radius:6px;color:#fff;border:none;cursor:pointer;font-weight:bold}
+.btn-share{background:#7c3aed;padding:6px 9px;font-size:.78rem;border-radius:6px;color:#fff;border:none;cursor:pointer;font-weight:bold}
+.btn-edit{background:#2563eb;padding:6px 9px;font-size:.78rem;border-radius:6px;color:#fff;border:none;cursor:pointer;font-weight:bold}
+.btn-danger{background:#ef4444;padding:6px 9px;font-size:.78rem;border-radius:6px;color:#fff;border:none;cursor:pointer;font-weight:bold}
 .select-box{border:1px solid #d1d5db;border-radius:8px;padding:10px;margin-bottom:12px;background:#f9fafb}
 .select-controls{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
 .btn-mini{padding:5px 10px;font-size:.8rem;border:1px solid #9ca3af;background:#fff;border-radius:6px;cursor:pointer;font-weight:bold;color:#374151}
@@ -62,7 +64,7 @@ input[type=file]{display:none}
 .photo-check{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.74rem;font-weight:bold;margin-top:4px;cursor:pointer;color:#1e40af}
 .photo-check input{width:15px;height:15px;margin:0;accent-color:#2563eb}
 .item-card{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #f3f4f6;padding-bottom:12px;margin-bottom:12px}
-.img-wrap{position:relative;width:70px;flex-shrink:0}
+.img-wrap{position:relative;width:70px;flex-shrink:0;cursor:pointer}
 .item-img{width:70px;height:70px;object-fit:cover;border-radius:8px;background:#e5e7eb;display:block}
 .photo-count-tag{position:absolute;bottom:3px;right:3px;background:rgba(0,0,0,.75);color:#fff;font-size:10px;font-weight:bold;padding:1px 5px;border-radius:6px}
 .item-info{flex:1;min-width:0}
@@ -70,15 +72,22 @@ input[type=file]{display:none}
 .qty-badge{display:inline-block;background:#dcfce7;color:#166534;padding:3px 8px;border-radius:10px;font-size:.8rem;font-weight:bold;margin-bottom:4px;margin-left:4px}
 .spec-tag{display:inline-block;background:#f3f4f6;color:#374151;border:1px solid #d1d5db;padding:2px 7px;border-radius:6px;font-size:.78rem;margin:2px 4px 2px 0}
 .qr-box{background:#fff;padding:6px;border:1px solid #d1d5db;border-radius:8px;text-align:center;flex-shrink:0}
-#scanner-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.88);z-index:999;padding:20px;flex-direction:column;justify-content:center;align-items:center}
-#scanner-modal.open{display:flex}
+#scanner-modal,#viewer-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.92);z-index:999;padding:16px;flex-direction:column;justify-content:center;align-items:center}
+#scanner-modal.open,#viewer-modal.open{display:flex}
 .scanner-box{background:#fff;width:100%;max-width:400px;border-radius:12px;padding:16px;text-align:center}
 #scanner-video{width:100%;max-height:280px;border-radius:8px;background:#000;object-fit:cover;margin:10px 0}
+.viewer-box{width:100%;max-width:540px;display:flex;flex-direction:column;align-items:center;color:#fff;text-align:center}
+.viewer-top{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+#viewer-img{width:100%;max-height:62vh;object-fit:contain;border-radius:10px;background:#111827}
+.viewer-nav{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px}
+.btn-vnav{background:#2563eb;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;font-size:.95rem;cursor:pointer}
+.btn-vnav:disabled{background:#4b5563;opacity:.5}
+#viewer-details{background:rgba(255,255,255,.12);padding:10px 14px;border-radius:8px;margin-top:10px;width:100%;font-size:.88rem;line-height:1.4}
 #print-area{display:none}
 @media print{
 @page{size:A4 portrait;margin:8mm}
 body{background:#fff;padding:0;margin:0}
-header,.menu-bar,.container,#scanner-modal{display:none!important}
+header,.menu-bar,.container,#scanner-modal,#viewer-modal{display:none!important}
 #print-area{display:block!important;color:#000}
 .print-header{border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end}
 .print-header h1{margin:0;font-size:16pt}
@@ -92,6 +101,9 @@ header,.menu-bar,.container,#scanner-modal{display:none!important}
 .sticker-cell{border:1px dashed #6b7280;border-radius:2mm;padding:2mm 1.5mm;text-align:center;page-break-inside:avoid;break-inside:avoid;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
 .sticker-code{font-size:7.5pt;font-weight:bold;margin-top:1mm;line-height:1.1;color:#000}
 .sticker-name{font-size:6.5pt;color:#111827;margin-top:.5mm;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loc-corner-top{display:flex;align-items:center;justify-content:center;gap:2px;width:100%}
+.loc-arrow-r{font-size:11pt;font-weight:bold;line-height:1;color:#000}
+.loc-arrow-d{font-size:10pt;font-weight:bold;line-height:1;color:#000;margin-top:1px}
 }
 </style>
 </head>
@@ -191,7 +203,7 @@ header,.menu-bar,.container,#scanner-modal{display:none!important}
 </div>
 <button type="button" id="pdf-stickers-prod-btn" class="btn-label">🏷️ PDF Klevers Producten (Geselecteerd)</button>
 
-<label style="margin-top:12px">2. Selecteer Locatie-klevers:</label>
+<label style="margin-top:12px">2. Selecteer Locatie-klevers (met ↘ hoekpijlen):</label>
 <div class="select-box">
 <div class="select-controls"><button type="button" class="btn-mini" onclick="toggleSelectAll('loc-klever-cb',true)">☑ Alles</button><button type="button" class="btn-mini" onclick="toggleSelectAll('loc-klever-cb',false)">☐ Niets</button></div>
 <div id="select-loc-klevers-list" class="select-scroll"></div>
@@ -217,8 +229,24 @@ header,.menu-bar,.container,#scanner-modal{display:none!important}
 
 <div id="print-area"></div>
 <div id="scanner-modal"><div class="scanner-box"><h3 id="scanner-title" style="margin:0 0 6px 0">Richt camera op QR-code</h3><p id="scanner-status" style="font-size:.85rem;color:#4b5563;margin:0 0 8px 0">Camera starten...</p><video id="scanner-video" playsinline autoplay muted></video><button type="button" id="close-scanner-btn" class="btn" style="background:#ef4444;margin-top:8px">Sluit Camera</button></div></div>
+
+<div id="viewer-modal">
+<div class="viewer-box">
+<div class="viewer-top">
+<b id="viewer-title" style="font-size:1.05rem;text-align:left;flex:1">Product bekijken</b>
+<button type="button" id="close-viewer-btn" style="background:#ef4444;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer">✖ Terug</button>
+</div>
+<img id="viewer-img" src="" alt="Productfoto">
+<div class="viewer-nav" id="viewer-nav-bar">
+<button type="button" id="viewer-prev-btn" class="btn-vnav">◀ Vorige</button>
+<span id="viewer-counter" style="font-weight:bold;font-size:.95rem">1 / 1</span>
+<button type="button" id="viewer-next-btn" class="btn-vnav">Volgende ▶</button>
+</div>
+<div id="viewer-details"></div>
+</div>
+</div>
 <script>
-var locations=[],products=[],currentPhotos=[],primaryPhotoIndex=0,editingProductId=null,editingLocationId=null,videoStream=null,scanInterval=null,scanMode="location";
+var locations=[],products=[],currentPhotos=[],primaryPhotoIndex=0,editingProductId=null,editingLocationId=null,videoStream=null,scanInterval=null,scanMode="location",viewerPhotos=[],viewerIndex=0,touchStartX=0;
 
 function loadData(){try{var l=localStorage.getItem('my_locations'),p=localStorage.getItem('my_products');if(l)locations=JSON.parse(l);if(p)products=JSON.parse(p);var k=localStorage.getItem('gemini_api_key');if(k){document.getElementById('gemini-key-input').value=k;document.getElementById('key-status').innerText="✅ API-sleutel opgeslagen.";}}catch(e){}}
 function saveData(){try{localStorage.setItem('my_locations',JSON.stringify(locations));localStorage.setItem('my_products',JSON.stringify(products));}catch(e){alert("⚠️ Geheugen bijna vol! Maak eerst een back-up of verwijder foto's.");}}
@@ -309,6 +337,60 @@ document.getElementById('scan-loc-btn').addEventListener('click',function(){star
 document.getElementById('scan-search-btn').addEventListener('click',function(){startScanner('search');});
 document.getElementById('close-scanner-btn').addEventListener('click',stopScanner);
 
+function viewProduct(id){
+var idx=products.findIndex(function(x){return x.id===id;});if(idx===-1)return;
+var p=products[idx],pCode=p.code||("PRD-"+(1001+idx));
+viewerPhotos=getProductPhotos(p);
+viewerIndex=(typeof p.primaryIndex==='number'&&p.primaryIndex>=0&&p.primaryIndex<viewerPhotos.length)?p.primaryIndex:0;
+document.getElementById('viewer-title').innerText=p.name+" ("+pCode+")";
+var det=[];det.push("<b>Locatie:</b> "+p.location+" &nbsp;|&nbsp; <b>Aantal:</b> "+(p.qty||1)+" st.");
+if(p.brand)det.push("<b>Merk:</b> "+p.brand);if(p.color)det.push("<b>Kleur:</b> "+p.color);
+var wD=getProdDim(p,'width'),hD=getProdDim(p,'height'),tD=getProdDim(p,'thickness'),dims=[];
+if(wD)dims.push("B: "+wD);if(hD)dims.push("H: "+hD);if(tD)dims.push("D: "+tD);
+if(dims.length)det.push("<b>Afmetingen:</b> "+dims.join(" × "));
+document.getElementById('viewer-details').innerHTML=det.join("<br>");
+updateViewerPhoto();
+document.getElementById('viewer-modal').className='open';
+}
+function updateViewerPhoto(){
+var imgEl=document.getElementById('viewer-img'),nav=document.getElementById('viewer-nav-bar');
+if(!viewerPhotos.length){imgEl.style.display="none";nav.style.display="none";return;}
+imgEl.style.display="block";imgEl.src=viewerPhotos[viewerIndex];
+nav.style.display="flex";
+document.getElementById('viewer-counter').innerText=(viewerIndex+1)+" / "+viewerPhotos.length;
+document.getElementById('viewer-prev-btn').disabled=(viewerPhotos.length<=1);
+document.getElementById('viewer-next-btn').disabled=(viewerPhotos.length<=1);
+}
+function stepViewer(d){if(viewerPhotos.length<=1)return;viewerIndex=(viewerIndex+d+viewerPhotos.length)%viewerPhotos.length;updateViewerPhoto();}
+document.getElementById('viewer-prev-btn').addEventListener('click',function(){stepViewer(-1);});
+document.getElementById('viewer-next-btn').addEventListener('click',function(){stepViewer(1);});
+document.getElementById('close-viewer-btn').addEventListener('click',function(){document.getElementById('viewer-modal').className='';});
+var vImg=document.getElementById('viewer-img');
+vImg.addEventListener('touchstart',function(e){touchStartX=e.changedTouches[0].screenX;},{passive:true});
+vImg.addEventListener('touchend',function(e){var dx=e.changedTouches[0].screenX-touchStartX;if(Math.abs(dx)>40)stepViewer(dx<0?1:-1);},{passive:true});
+
+function dataUrlToFile(dataUrl,filename){
+var arr=dataUrl.split(','),mime=arr[0].match(/:(.*?);/)[1],bstr=atob(arr[1]),n=bstr.length,u8=new Uint8Array(n);
+while(n--)u8[n]=bstr.charCodeAt(n);
+return new File([u8],filename,{type:mime});
+}
+function shareProduct(id){
+var idx=products.findIndex(function(x){return x.id===id;});if(idx===-1)return;
+var p=products[idx],pCode=p.code||("PRD-"+(1001+idx));
+var lines=["📦 "+p.name+" ("+pCode+")","🔢 Aantal: "+(p.qty||1)+" st.","📍 Locatie: "+p.location];
+if(p.brand)lines.push("🏷️ Merk: "+p.brand);if(p.color)lines.push("🎨 Kleur: "+p.color);
+var wD=getProdDim(p,'width'),hD=getProdDim(p,'height'),tD=getProdDim(p,'thickness'),dims=[];
+if(wD)dims.push("B: "+wD);if(hD)dims.push("H: "+hD);if(tD)dims.push("D: "+tD);
+if(dims.length)lines.push("📏 Afmetingen: "+dims.join(" × "));
+var shareText=lines.join("\n"),imgs=getProductPhotos(p),files=[];
+for(var i=0;i<imgs.length;i++)files.push(dataUrlToFile(imgs[i],pCode+"-foto-"+(i+1)+".jpg"));
+if(navigator.share){
+var shareData={title:p.name+" ("+pCode+")",text:shareText};
+if(files.length>0&&navigator.canShare&&navigator.canShare({files:files}))shareData.files=files;
+navigator.share(shareData).catch(function(){});
+}else{alert("Delen via apps wordt niet ondersteund door deze browser. Tekst:\n\n"+shareText);}
+}
+
 document.getElementById('save-loc-btn').addEventListener('click',function(){var nIn=document.getElementById('loc-name'),name=nIn.value.trim();if(!name)return alert("Vul eerst een locatienaam in!");if(editingLocationId!==null){var oldD="",newD="";for(var i=0;i<locations.length;i++)if(locations[i].id===editingLocationId){oldD=locations[i].code+" ("+locations[i].name+")";locations[i].name=name;newD=locations[i].code+" ("+name+")";break;}if(oldD&&newD)for(var j=0;j<products.length;j++)if(products[j].location===oldD)products[j].location=newD;resetLocationForm();}else{var maxN=100;for(var i=0;i<locations.length;i++)if(locations[i].num>maxN)maxN=locations[i].num;var nextN=maxN+1;locations.push({id:Date.now(),num:nextN,code:"LOC-"+nextN,name:name});nIn.value="";}saveData();recordChangeForBackup();renderLocations();updateLocationDropdown();updateFilterDropdowns();renderProducts();renderKleverSelectionLists();});
 function editLocation(id){var loc=locations.find(function(l){return l.id===id;});if(!loc)return;editingLocationId=id;document.getElementById('loc-name').value=loc.name;document.getElementById('loc-form-title').innerText="✏️ Locatie Wijzigen ("+loc.code+")";document.getElementById('save-loc-btn').innerText="💾 Wijziging Opslaan";document.getElementById('loc-form-card').className="card editing";document.getElementById('cancel-loc-edit-btn').style.display="block";window.scrollTo({top:0,behavior:'smooth'});}
 function resetLocationForm(){editingLocationId=null;document.getElementById('loc-name').value="";document.getElementById('loc-form-title').innerText="Nieuwe Locatie & QR-code";document.getElementById('save-loc-btn').innerText="Genereer Nummer & QR-code";document.getElementById('loc-form-card').className="card";document.getElementById('cancel-loc-edit-btn').style.display="none";}
@@ -318,7 +400,6 @@ function renderLocations(){var list=document.getElementById('location-list');lis
 function deleteLocation(id){if(!confirm("Locatie verwijderen?"))return;if(editingLocationId===id)resetLocationForm();locations=locations.filter(function(l){return l.id!==id;});saveData();recordChangeForBackup();renderLocations();updateLocationDropdown();updateFilterDropdowns();renderKleverSelectionLists();}
 function updateLocationDropdown(){var sel=document.getElementById('prod-location'),cur=sel.value;sel.innerHTML='<option value="">-- Kies of scan een locatie --</option>';for(var i=0;i<locations.length;i++)sel.innerHTML+='<option value="'+locations[i].code+'"'+(locations[i].code===cur?' selected':'')+'>'+locations[i].code+' - '+locations[i].name+'</option>';}
 function updateFilterDropdowns(){var lS=document.getElementById('filter-location'),bS=document.getElementById('filter-brand'),cS=document.getElementById('filter-color'),cL=lS.value,cB=bS.value,cC=cS.value,ls={},bs={},cs={};for(var i=0;i<products.length;i++){var p=products[i];if(p.location)ls[p.location]=true;if(p.brand)bs[p.brand.trim()]=true;if(p.color)cs[p.color.trim()]=true;}function fill(el,lbl,o,c){el.innerHTML='<option value="">'+lbl+'</option>';Object.keys(o).sort().forEach(function(v){el.innerHTML+='<option value="'+v+'"'+(v===c?' selected':'')+'>'+v+'</option>';});}fill(lS,'📍 Locatie',ls,cL);fill(bS,'🏷️ Merk',bs,cB);fill(cS,'🎨 Kleur',cs,cC);}
-
 function renderPhotoGallery(){var gal=document.getElementById('photo-gallery'),aiBtn=document.getElementById('ai-analyze-btn');if(!currentPhotos.length){gal.innerHTML="";gal.style.display="none";aiBtn.style.display="none";return;}gal.style.display="grid";aiBtn.style.display="block";var h="";for(var i=0;i<currentPhotos.length;i++){var isP=(i===primaryPhotoIndex);h+='<div class="photo-thumb'+(isP?' primary':'')+'"><button type="button" class="photo-del" onclick="removePhotoAt('+i+')">×</button><img src="'+currentPhotos[i]+'"><label class="photo-check"><input type="checkbox"'+(isP?' checked':'')+' onchange="setPrimaryPhoto('+i+')"> Hoofdfoto</label></div>';}gal.innerHTML=h;}
 function setPrimaryPhoto(i){primaryPhotoIndex=i;renderPhotoGallery();}
 function removePhotoAt(i){currentPhotos.splice(i,1);if(primaryPhotoIndex>=currentPhotos.length)primaryPhotoIndex=Math.max(0,currentPhotos.length-1);renderPhotoGallery();}
@@ -330,23 +411,10 @@ document.getElementById('save-prod-btn').addEventListener('click',function(){var
 function editProduct(id){var p=products.find(function(x){return x.id===id;});if(!p)return;editingProductId=id;document.getElementById('prod-name').value=p.name||"";document.getElementById('prod-qty').value=p.qty||1;document.getElementById('prod-brand').value=p.brand||"";document.getElementById('prod-color').value=p.color||"";document.getElementById('prod-width').value=getProdDim(p,'width');document.getElementById('prod-height').value=getProdDim(p,'height');document.getElementById('prod-thickness').value=getProdDim(p,'thickness');var locC=p.location?p.location.split(" ")[0]:"";updateLocationDropdown();document.getElementById('prod-location').value=locC;currentPhotos=getProductPhotos(p).slice();primaryPhotoIndex=(typeof p.primaryIndex==='number'&&p.primaryIndex<currentPhotos.length)?p.primaryIndex:0;renderPhotoGallery();document.getElementById('prod-form-title').innerText="✏️ Product Wijzigen ("+(p.code||"Product")+")";document.getElementById('save-prod-btn').innerText="💾 Wijzigingen Opslaan";document.getElementById('prod-form-card').className="card editing";document.getElementById('cancel-prod-edit-btn').style.display="block";window.scrollTo({top:0,behavior:'smooth'});}
 function resetProductForm(){editingProductId=null;['prod-name','prod-brand','prod-color','prod-width','prod-height','prod-thickness','prod-location'].forEach(function(id){document.getElementById(id).value="";});document.getElementById('prod-qty').value=1;currentPhotos=[];primaryPhotoIndex=0;renderPhotoGallery();document.getElementById('prod-form-title').innerText="Nieuw Product Toevoegen";document.getElementById('save-prod-btn').innerText="Product & QR Opslaan";document.getElementById('prod-form-card').className="card";document.getElementById('cancel-prod-edit-btn').style.display="none";}
 document.getElementById('cancel-prod-edit-btn').addEventListener('click',resetProductForm);
+
 ['search-input','filter-width-min','filter-width-max','filter-height-min','filter-height-max','filter-thickness-min','filter-thickness-max'].forEach(function(id){document.getElementById(id).addEventListener('input',renderProducts);});
 ['filter-location','filter-brand','filter-color'].forEach(function(id){document.getElementById(id).addEventListener('change',renderProducts);});
-document.getElementById('reset-filters-btn').addEventListener('click',function(){['search-input','filter-location','filter-brand','filter-color','filter-width-min','filter-width-max','filter-height-min','filter-height-max','filter-thickness-min','filter-thickness-max'].forEach(function(id){document.getElementById(id).value="";});renderProducts();});
-
-function getFilteredProducts(){var q=document.getElementById('search-input').value.toLowerCase(),fL=document.getElementById('filter-location').value,fB=document.getElementById('filter-brand').value,fC=document.getElementById('filter-color').value,fw1=document.getElementById('filter-width-min').value,fw2=document.getElementById('filter-width-max').value,fh1=document.getElementById('filter-height-min').value,fh2=document.getElementById('filter-height-max').value,ft1=document.getElementById('filter-thickness-min').value,ft2=document.getElementById('filter-thickness-max').value,res=[];for(var i=0;i<products.length;i++){var p=products[i],pCode=p.code||("PRD-"+(1001+i)),wVal=getProdDim(p,'width'),hVal=getProdDim(p,'height'),tVal=getProdDim(p,'thickness');if(fL&&p.location!==fL)continue;if(fB&&(p.brand||"").trim()!==fB)continue;if(fC&&(p.color||"").trim()!==fC)continue;if(!matchesRangeFilter(wVal,fw1,fw2))continue;if(!matchesRangeFilter(hVal,fh1,fh2))continue;if(!matchesRangeFilter(tVal,ft1,ft2))continue;var sStr=(p.name+" "+pCode+" "+(p.brand||"")+" "+(p.color||"")+" "+wVal+" "+hVal+" "+tVal+" "+p.location).toLowerCase();if(sStr.indexOf(q)===-1)continue;res.push({prod:p,index:i});}return res;}
-
-function renderProducts(){var list=document.getElementById('product-list'),fil=getFilteredProducts();list.innerHTML="";if(!fil.length){list.innerHTML="<p style='text-align:center;color:#6b7280;margin-top:16px'>Geen producten gevonden.</p>";return;}for(var k=fil.length-1;k>=0;k--){var p=fil[k].prod,idx=fil[k].index,pCode=p.code||("PRD-"+(1001+idx)),pQty=p.qty||1,allImgs=getProductPhotos(p),primImg=getPrimaryPhoto(p),exB=allImgs.length>1?'<span class="photo-count-tag">+'+(allImgs.length-1)+'</span>':'',imgH=primImg?'<div class="img-wrap"><img src="'+primImg+'" class="item-img">'+exB+'</div>':'<div class="img-wrap"><div class="item-img" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#6b7280;text-align:center">Geen foto</div></div>',spH='';if(p.brand)spH+='<span class="spec-tag">🏷️ '+p.brand+'</span>';if(p.color)spH+='<span class="spec-tag">🎨 '+p.color+'</span>';var wD=getProdDim(p,'width'),hD=getProdDim(p,'height'),tD=getProdDim(p,'thickness'),dims=[];if(wD)dims.push('B: '+wD);if(hD)dims.push('H: '+hD);if(tD)dims.push('D: '+tD);if(dims.length)spH+='<span class="spec-tag">📏 '+dims.join(' × ')+'</span>';var div=document.createElement('div');div.className="item-card";div.innerHTML=imgH+'<div class="item-info"><div style="font-weight:bold;font-size:1.05rem">'+p.name+'</div><div style="margin-top:4px"><span class="badge">📍 '+p.location+'</span><span class="qty-badge">🔢 '+pQty+' st.</span></div><div style="margin-top:4px">'+spH+'</div><div class="action-btns"><button type="button" class="btn-edit" onclick="editProduct('+p.id+')">✏️ Wijzig</button><button type="button" class="btn-danger" onclick="deleteProduct('+p.id+')">Verwijder</button></div></div><div class="qr-box">'+generateRealQrSvg(pCode,80)+'<div style="font-size:10px;font-weight:bold;margin-top:2px">'+pCode+'</div></div>';list.appendChild(div);}}
-function deleteProduct(id){if(!confirm("Product verwijderen?"))return;if(editingProductId===id)resetProductForm();products=products.filter(function(p){return p.id!==id;});saveData();recordChangeForBackup();updateFilterDropdowns();renderProducts();renderKleverSelectionLists();}
-
-function toggleKleverQtyBox(id,ch){var b=document.getElementById('kqty-box-'+id);if(b)b.style.display=ch?'flex':'none';}
-function stepKleverQty(id,d){var inp=document.getElementById('kqty-'+id);if(!inp)return;var v=(parseInt(inp.value,10)||1)+d;inp.value=v<1?1:v;}
-function checkSearchSelection(){var fil=getFilteredProducts(),ids={};for(var i=0;i<fil.length;i++)ids[fil[i].prod.id]=true;document.querySelectorAll('.prod-klever-cb').forEach(function(cb){var m=!!ids[cb.value];cb.checked=m;toggleKleverQtyBox(cb.value,m);});}
-function renderKleverSelectionLists(){var pC=document.getElementById('select-prod-klevers-list'),lC=document.getElementById('select-loc-klevers-list');if(!products.length)pC.innerHTML="<div style='font-size:.85rem;color:#6b7280;padding:4px'>Nog geen producten.</div>";else{var pH="";for(var i=products.length-1;i>=0;i--){var p=products[i],pCode=p.code||("PRD-"+(1001+i)),maxQ=p.qty||1;pH+='<div class="check-row"><label class="check-left"><input type="checkbox" class="prod-klever-cb" value="'+p.id+'" checked onchange="toggleKleverQtyBox('+p.id+',this.checked)"><span><b>'+pCode+'</b> – '+p.name+'</span></label><div class="klever-qty-box" id="kqty-box-'+p.id+'" style="display:flex"><button type="button" class="btn-step" onclick="stepKleverQty('+p.id+',-1)">−</button><input type="number" id="kqty-'+p.id+'" class="klever-qty-input" value="'+maxQ+'" min="1"><button type="button" class="btn-step" onclick="stepKleverQty('+p.id+',1)">+</button></div></div>';}pC.innerHTML=pH;}if(!locations.length)lC.innerHTML="<div style='font-size:.85rem;color:#6b7280;padding:4px'>Nog geen locaties.</div>";else{var lH="";for(var j=locations.length-1;j>=0;j--){var loc=locations[j];lH+='<div class="check-row"><label class="check-left"><input type="checkbox" class="loc-klever-cb" value="'+loc.id+'" checked><span><b>'+loc.code+'</b> – '+loc.name+'</span></label></div>';}lC.innerHTML=lH;}}
-function toggleSelectAll(cls,st){document.querySelectorAll('.'+cls).forEach(function(b){b.checked=st;if(cls==='prod-klever-cb')toggleKleverQtyBox(b.value,st);});}
-
-document.getElementById('pdf-stickers-prod-btn').addEventListener('click',function(){var cbs=document.querySelectorAll('.prod-klever-cb:checked');if(!cbs.length)return alert("Vink eerst minstens één product aan.");var ids={};cbs.forEach(function(b){ids[b.value]=true;});var st=[];for(var i=0;i<products.length;i++){var p=products[i];if(ids[p.id]){var inp=document.getElementById('kqty-'+p.id),cnt=inp?(parseInt(inp.value,10)||1):(p.qty||1);if(cnt<1)cnt=1;var pCode=p.code||("PRD-"+(1001+i));for(var c=0;c<cnt;c++)st.push({code:pCode,name:p.name});}}var html='<div class="sticker-sheet-title">🏷️ QR-Klevers Producten ('+st.length+' klevers) — Knip langs de stippellijnen</div><div class="sticker-grid">';for(var k=0;k<st.length;k++)html+='<div class="sticker-cell">'+generateRealQrSvg(st[k].code,62)+'<div class="sticker-code">'+st[k].code+'</div><div class="sticker-name">'+st[k].name+'</div></div>';document.getElementById('print-area').innerHTML=html+'</div>';setTimeout(function(){window.print();},200);});
-document.getElementById('pdf-stickers-loc-btn').addEventListener('click',function(){var cbs=document.querySelectorAll('.loc-klever-cb:checked');if(!cbs.length)return alert("Vink eerst minstens één locatie aan.");var ids={};cbs.forEach(function(b){ids[b.value]=true;});var sel=locations.filter(function(l){return ids[l.id];});var html='<div class="sticker-sheet-title">🏷️ QR-Klevers Locaties ('+sel.length+' stuks) — Knip langs de stippellijnen</div><div class="sticker-grid">';for(var i=0;i<sel.length;i++)html+='<div class="sticker-cell">'+generateRealQrSvg(sel[i].code,62)+'<div class="sticker-code">'+sel[i].code+'</div><div class="sticker-name">'+sel[i].name+'</div></div>';document.getElementById('print-area').innerHTML=html+'</div>';setTimeout(function(){window.print();},200);});
+document.getElementById('pdf-stickers-loc-btn').addEventListener('click',function(){var cbs=document.querySelectorAll('.loc-klever-cb:checked');if(!cbs.length)return alert("Vink eerst minstens één locatie aan.");var ids={};cbs.forEach(function(b){ids[b.value]=true;});var sel=locations.filter(function(l){return ids[l.id];});var html='<div class="sticker-sheet-title">🏷️ QR-Klevers Locaties ('+sel.length+' stuks) — Kleef in de linkerbovenhoek (→ rechts / ↓ omlaag)</div><div class="sticker-grid">';for(var i=0;i<sel.length;i++)html+='<div class="sticker-cell"><div class="loc-corner-top">'+generateRealQrSvg(sel[i].code,54)+'<span class="loc-arrow-r">→</span></div><div class="loc-arrow-d">↓</div><div class="sticker-code">'+sel[i].code+'</div><div class="sticker-name">'+sel[i].name+'</div></div>';document.getElementById('print-area').innerHTML=html+'</div>';setTimeout(function(){window.print();},200);});
 
 function generateProductInventoryPdf(items,sub){if(!items.length)return alert("Geen producten om af te drukken.");var today=new Date().toLocaleDateString('nl-NL'),totSt=0;for(var t=0;t<items.length;t++)totSt+=(items[t].prod.qty||1);var html='<div class="print-header"><div><h1>📦 Inventaris Producten</h1><div>'+sub+' — Datum: '+today+'</div></div><div style="text-align:right">Regels: <b>'+items.length+'</b><br>Totaal aantal: <b>'+totSt+' st.</b></div></div><table class="print-table"><thead><tr><th>Foto</th><th>Code</th><th>Product</th><th>Aantal</th><th>Merk & Kleur</th><th>Afmetingen (B×H×D)</th><th>Locatie</th><th>QR</th></tr></thead><tbody>';for(var i=0;i<items.length;i++){var p=items[i].prod,pCode=p.code||("PRD-"+(1001+items[i].index)),pQty=p.qty||1,primImg=getPrimaryPhoto(p),imgT=primImg?'<img src="'+primImg+'" class="print-img">':'-',mk=[p.brand,p.color].filter(Boolean).join(' / ')||'-',wD=getProdDim(p,'width'),hD=getProdDim(p,'height'),tD=getProdDim(p,'thickness'),dims=[];if(wD)dims.push('B:'+wD);if(hD)dims.push('H:'+hD);if(tD)dims.push('D:'+tD);html+='<tr><td>'+imgT+'</td><td><b>'+pCode+'</b></td><td><b>'+p.name+'</b></td><td style="text-align:center"><b>'+pQty+'</b></td><td>'+mk+'</td><td>'+(dims.length?dims.join(' × '):'-')+'</td><td>'+p.location+'</td><td style="text-align:center">'+generateRealQrSvg(pCode,55)+'</td></tr>';}document.getElementById('print-area').innerHTML=html+'</tbody></table>';setTimeout(function(){window.print();},200);}
 document.getElementById('pdf-products-all-btn').addEventListener('click',function(){generateProductInventoryPdf(products.map(function(p,i){return{prod:p,index:i};}),"Volledige voorraad");});
